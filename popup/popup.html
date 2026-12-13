@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanos Snap – Disappear on Calls</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div class="brand-row">
+          <h1 class="title">Thanos Snap</h1>
+          <label class="switch" aria-label="Enable Thanos Snap">
+            <input type="checkbox" id="toggle-enabled" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="status-row">
+          <span id="status-line" class="status-text">Waiting for camera…</span>
+          <span class="shortcut-hint">Ctrl+Shift+S</span>
+        </div>
+      </header>
+
+      <section class="primary-actions">
+        <button type="button" id="btn-snap-now" class="btn-primary">
+          Snap now
+        </button>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Meeting profile</h2>
+          <select id="select-site-profile" aria-label="Active meeting profile">
+            <option value="meet.google.com">meet.google.com</option>
+            <option value="teams.microsoft.com">teams.microsoft.com</option>
+            <option value="zoom.us">zoom.us</option>
+            <option value="web.whatsapp.com">web.whatsapp.com</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Empty room background</h2>
+          <button type="button" id="btn-capture-plate" class="btn-secondary">
+            Capture clean plate
+          </button>
+        </div>
+
+        <div class="plate-preview-row">
+          <div id="plate-thumb-box" class="plate-thumb">
+            <img id="plate-thumb-img" alt="Current clean plate preview" hidden />
+            <span id="plate-thumb-empty">No plate saved</span>
+          </div>
+          <div class="plate-library-controls">
+            <label for="select-plate-preset">Room library</label>
+            <select id="select-plate-preset">
+              <option value="home-office">Home Office</option>
+              <option value="cafe">Café</option>
+              <option value="library">Library</option>
+            </select>
+            <label class="check-row">
+              <input type="checkbox" id="toggle-ai-inpainting" />
+              <span>AI inpainting mode (local ONNX)</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section controls-grid">
+        <div class="control-item">
+          <div class="label-row">
+            <label for="range-sensitivity">Snap sensitivity</label>
+            <span id="val-sensitivity" class="mono-val">60%</span>
+          </div>
+          <input type="range" id="range-sensitivity" min="0.1" max="1.0" step="0.05" value="0.6" />
+        </div>
+
+        <div class="control-item">
+          <div class="label-row">
+            <label for="range-duration">Dust duration</label>
+            <span id="val-duration" class="mono-val">1.6 s</span>
+          </div>
+          <input type="range" id="range-duration" min="0.5" max="3.0" step="0.1" value="1.6" />
+        </div>
+
+        <div class="two-col">
+          <div class="control-item">
+            <label for="select-direction">Dust direction</label>
+            <select id="select-direction">
+              <option value="Wind">Wind</option>
+              <option value="Up">Up</option>
+              <option value="Left">Left</option>
+              <option value="Right">Right</option>
+              <option value="Scatter">Scatter</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label for="select-style">Effect style</label>
+            <select id="select-style">
+              <option value="Dust">Dust</option>
+              <option value="Vaporise">Vaporise</option>
+              <option value="Pixel-scatter">Pixel-scatter</option>
+              <option value="Hologram-glitch">Hologram-glitch</option>
+              <option value="Fade-to-black">Fade-to-black</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="section toggles-list">
+        <label class="toggle-line">
+          <span>Half-snap mode (chest up)</span>
+          <input type="checkbox" id="toggle-half-snap" />
+        </label>
+
+        <label class="toggle-line">
+          <span>Multi-hand double snap</span>
+          <input type="checkbox" id="toggle-multi-hand" checked />
+        </label>
+
+        <label class="toggle-line">
+          <span>Stealth mode (hide toolbar icon)</span>
+          <input type="checkbox" id="toggle-stealth" />
+        </label>
+
+        <div class="silence-row">
+          <label class="toggle-line">
+            <span>Silence auto-snap</span>
+            <input type="checkbox" id="toggle-silence" />
+          </label>
+          <div class="silence-input-wrap">
+            <label for="input-silence-minutes">Minutes</label>
+            <input type="number" id="input-silence-minutes" min="0.5" max="60" step="0.5" value="3" />
+          </div>
+        </div>
+      </section>
+
+      <footer class="privacy-dashboard">
+        <div class="privacy-stats">
+          <div>
+            <span class="stat-label">Snaps this session</span>
+            <strong id="metric-snap-count" class="mono-val">0</strong>
+          </div>
+          <div>
+            <span class="stat-label">Disappeared time</span>
+            <strong id="metric-disappeared-sec" class="mono-val">0s</strong>
+          </div>
+        </div>
+        <p class="privacy-badge">0 bytes sent to any server</p>
+      </footer>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
