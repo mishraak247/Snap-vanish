@@ -1,3 +1,36 @@
+# Snap Vanish
+
+Snap your fingers on a browser call to dissolve into dust and silence your outgoing audio. Snap again to return. **Snap Vanish** adds three animated avatars, Halo, Shades and Orbit accessories, a private practice room and per-site activation.
+
+## Install Snap Vanish in desktop Chrome
+
+1. **[Download the repository ZIP](https://github.com/mishraak247/Snap-vanish/archive/refs/heads/main.zip)** and extract the entire archive. Keep it in a permanent location.
+2. Open **`SETUP.html`** from the extracted folder in desktop Chrome. Click **Choose snap-vanish folder**, select the **inner `snap-vanish` folder** beside that page, and allow Chrome to save files there. Wait for **Ready!**
+3. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select that same **`snap-vanish`** folder.
+4. Pin Snap Vanish and open **Practice room**. Start the camera and mic, click **Capture room**, and step out of view for four seconds. Try **Snap now** or **Alt+Shift+V**. Stop the preview before joining a call.
+
+If the folder picker is unavailable, run `node scripts/fetch-models.mjs --snap-vanish` from the repository root with Node 18+ in place of step 2. Both methods download about 21 MB once and verify each file against its pinned SHA-256 checksum. The extension runs locally after setup.
+
+## Use it on a call
+
+- Turn on Snap Vanish for the meeting site **before joining**, grant access, and reload the tab. Turn off the site's own background effects. Capture the empty room again in the call preview. The room image stays in memory for that camera session.
+- Face your palm toward the camera, touch your middle finger to your thumb briefly, then snap audibly. The detector checks for both motion and a click. If the meeting site stops the mic, use the shortcut or popup button.
+- Choose **Ember**, **Pixel** or **Nova** for an animated character. Select **You** to return to your live camera.
+- The extension silences the audio it sends to the meeting. The meeting's mute icon may stay unchanged. Local sensing continues so you can snap again. Turning the extension off restores live video and audio, subject to the app's own mute.
+
+This build targets compatible web calls. Real snap reliability and meeting-site compatibility vary. Test it before relying on it. The extension does its own processing locally, and your meeting service transmits the processed call. See the [full guide](snap-vanish/README.txt) and [dependency notices](THIRD_PARTY_NOTICES.md).
+
+## Which folder should I load?
+
+| Build | Folder | Setup | Shortcut |
+| --- | --- | --- | --- |
+| Snap Vanish | [`snap-vanish/`](snap-vanish/) | `SETUP.html` or Node with `--snap-vanish` | Alt+Shift+V |
+| Original experiment | Repository root | `node scripts/fetch-models.mjs` | Ctrl+Shift+S or ⌘+Shift+S |
+
+Enable only one build at a time. Both process camera requests. The instructions below describe the original experiment.
+
+---
+
 # Thanos Snap – Disappear on Calls
 
 > 🫰 **Experimental, author-tested working (13 Dec 2026).** The author tested
@@ -26,8 +59,8 @@ The MediaPipe models + WASM runtime (~27 MB, Apache-2.0) are **not committed to
 git** — fetch them once from official Google sources with checksum verification:
 
 ```bash
-git clone <this-repo>
-cd <this-repo>
+git clone https://github.com/mishraak247/Snap-vanish.git
+cd Snap-vanish
 node scripts/fetch-models.mjs   # Node 18+, downloads into libs/, verifies SHA-256
 ```
 

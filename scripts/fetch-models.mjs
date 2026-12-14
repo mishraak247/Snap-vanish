@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Fetch the MediaPipe runtime + models this extension needs into libs/.
+ * Fetch the default build's MediaPipe assets or use --snap-vanish for the new build.
  *
  * Why: the models/WASM are ~27 MB of binaries (Apache-2.0, Google MediaPipe),
  * so they are not committed to git. This script downloads the exact files
@@ -8,6 +8,7 @@
  * accepting them. Run once after cloning:
  *
  *   node scripts/fetch-models.mjs
+ *   node scripts/fetch-models.mjs --snap-vanish
  *
  * Requires Node 18+ (built-in fetch). No dependencies.
  */
@@ -17,8 +18,12 @@ import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import snapVanishAssets from './snap-vanish-assets.js';
+
+const snapVanish = process.argv.includes('--snap-vanish');
+const folder = snapVanish ? 'snap-vanish/lib' : 'libs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const libs = join(root, 'libs');
+const libs = join(root, folder);
 
 // MediaPipe Tasks Vision JS/WASM, pinned to the exact version this
 // extension was built/tested against (0.10.14). jsDelivr serves the
@@ -27,7 +32,7 @@ const TASKS_VISION = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.
 // Official Google MediaPipe model storage (Apache-2.0 models).
 const MODELS = 'https://storage.googleapis.com/mediapipe-models';
 
-const FILES = [
+const FILES = snapVanish ? snapVanishAssets : [
   {
     name: 'vision_bundle.mjs',
     url: `${TASKS_VISION}/vision_bundle.mjs`,
@@ -75,12 +80,12 @@ for (const file of FILES) {
   if (existsSync(dest)) {
     const existing = await readFile(dest);
     if (sha256(existing) === file.sha256) {
-      console.log(`ok (cached, checksum verified)  libs/${file.name}`);
+      console.log(`ok (cached, checksum verified)  ${folder}/${file.name}`);
       continue;
     }
-    console.log(`re-downloading (checksum mismatch)  libs/${file.name}`);
+    console.log(`re-downloading (checksum mismatch)  ${folder}/${file.name}`);
   }
-  process.stdout.write(`downloading  libs/${file.name} ... `);
+  process.stdout.write(`downloading  ${folder}/${file.name} ... `);
   const res = await fetch(file.url);
   if (!res.ok) {
     console.log(`FAILED (HTTP ${res.status}) ${file.url}`);
@@ -102,4 +107,5 @@ if (failed) {
   console.error(`\n${failed} file(s) failed. Check your connection and re-run.`);
   process.exit(1);
 }
-console.log('\nAll MediaPipe files present in libs/. Load the extension unpacked (see README).');
+console.log('\nVerified all assets. In chrome://extensions, choose Load unpacked and select:');
+console.log(snapVanish ? join(root, 'snap-vanish') : root);

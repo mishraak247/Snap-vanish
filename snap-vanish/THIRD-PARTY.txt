@@ -1,0 +1,17 @@
+MediaPipe Tasks Vision 0.10.21 (Google LLC, MediaPipe Authors)
+https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.21
+The ES module, SIMD WebAssembly runtime and loader in lib/ are bundled locally.
+Apache License 2.0 included in lib/LICENSE.txt.
+
+Google MediaPipe model files, version 1, float16
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/1/selfie_segmenter.tflite
+Files renamed hand.task, face.task, body.tflite respectively.
+https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker
+https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker
+https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter
+
+DM Sans variable font, DM Sans Project Authors
+https://github.com/google/fonts/tree/main/ofl/dmsans
+SIL Open Font License 1.1 included in lib/OFL.txt.

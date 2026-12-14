@@ -4,7 +4,20 @@ This is an experimental project that is **not verified working** — the most
 valuable contribution right now is a reliable reproduction report or a fix
 for the snap trigger.
 
-## Setup
+## Snap Vanish builds
+
+For the extension in `snap-vanish/`, open the extracted `SETUP.html` in
+desktop Chrome or run `node scripts/fetch-models.mjs --snap-vanish`. Load
+the inner folder with Developer mode enabled. Disable the original build
+before testing. Run `node --test tests/gesture.test.mjs` with Node 22.7+
+to check the detector against synthetic signals. Test room capture, both
+transitions and outgoing audio in a call as well.
+
+Both setup paths use `scripts/snap-vanish-assets.js`. Update the source URL
+and expected digest there when changing an asset. Keep the runtime, models
+and font out of Git.
+
+## Original build setup
 
 ```bash
 node scripts/fetch-models.mjs   # fetch MediaPipe runtime + models into libs/

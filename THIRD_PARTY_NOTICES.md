@@ -1,5 +1,19 @@
 # Third-Party Notices
 
+## Snap Vanish folder
+
+The project code uses the repository's MIT licence. The separate `snap-vanish/`
+build uses MediaPipe Tasks Vision **0.10.21** (SIMD runtime), Hand Landmarker,
+Face Landmarker and Selfie Segmenter (float16, version 1) under Apache 2.0.
+DM Sans uses the SIL Open Font License 1.1. The repository includes the
+[Apache licence](snap-vanish/lib/LICENSE.txt) and [font licence](snap-vanish/lib/OFL.txt).
+
+[Asset sources and SHA-256 checksums](scripts/snap-vanish-assets.js) are shared
+by the browser and Node installers. These seven dependencies are fetched once
+into `snap-vanish/lib/`. See [component details](snap-vanish/THIRD-PARTY.txt).
+
+## Original root build
+
 The code in this repository is MIT-licensed (see LICENSE). The following
 third-party components are **not committed to this repo**; they are downloaded
 at setup time by `scripts/fetch-models.mjs` from official sources and remain

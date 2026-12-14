@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Snap Vanish</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="ui.js"></script></head>
+<body><main>
+<aside id="stage" hidden>
+<div class="studiohead"><span>Practice room</span><span class="tag">LOCAL PREVIEW</span></div>
+<div id="screen"><div id="intro"><canvas width="350" height="252" id="mascot"></canvas><h1>Try a snap</h1>
+<p>See the effect on your camera and test your mic.<br>Nothing is recorded or sent to a call.</p></div>
+<video muted autoplay playsinline></video></div>
+<div class="toolbar"><span id="track">Camera and mic off</span><button id="start">Start camera &amp; mic</button></div>
+<div class="tips"><b>First, save the room.</b> Click Capture room and step out of view for four seconds. Repeat this in your meeting preview.</div>
+<div class="tips"><b>Then, snap.</b> Face your palm toward the camera. Hold your thumb and middle finger together briefly, then snap audibly. Keep the tab in view.</div>
+</aside>
+<section id="panel">
+<header><img src="icon48.png" width="33" height="33" alt=""><h1>Snap Vanish</h1>
+<button id="power" role="switch" aria-checked="false" title="Enable on this site" aria-label="Enable Snap Vanish on this site"></button></header>
+<div class="hero"><canvas id="art" width="340" height="210" aria-hidden="true"></canvas>
+<div id="host"></div><h2 id="state">Ready to try?</h2><div id="detail" aria-live="polite"></div></div>
+<button class="primary" id="snap"><svg viewBox="0 0 24 24"><path d="M9.5 2.5q.5 8 8.5 9-8 1-8.5 9-1-8-8-9 7-1 8-9ZM19 1v5m-2.5-2.5h5M19 15v6m-3-3h6"/></svg><span>Snap now</span><kbd>Alt + Shift + V</kbd></button>
+<div class="divider"><h3>Your look</h3><button id="reset">Reset</button></div>
+<div class="choices" id="look"></div>
+<div class="choices" id="extra"></div>
+<div class="rule"></div>
+<label for="sensitivity">Snap sensitivity<output id="sens"></output></label><input id="sensitivity" type="range" min="0" max="100" step="1">
+<label for="duration">Dust duration<output id="time"></output></label><input id="duration" type="range" min="0.6" max="4" step="0.1">
+<div id="dir"><h3>Dust direction</h3><div class="choices" id="direction"></div></div>
+<footer><button id="capture" disabled><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>Capture room</span></button>
+<button id="open">Practice room<svg viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></svg></button>
+<span class="local" hidden>On this device</span></footer>
+</section>
+</main></body></html>

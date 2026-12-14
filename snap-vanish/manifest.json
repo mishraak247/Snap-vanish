@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Snap Vanish",
+  "description": "Snap to scatter into dust and silence your outgoing mic. Local hand tracking, room capture and animated avatars for web calls.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Snap Vanish"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "commands": {
+    "snap": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Vanish or return in the current tab"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pipeline.html",
+        "engine.js",
+        "paint.js",
+        "gesture.js",
+        "avatars.js"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://localhost/*"
+      ]
+    }
+  ]
+}

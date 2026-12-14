@@ -10,3 +10,11 @@ libs/*.onnx
 *.zip
 node_modules/
 .DS_Store
+
+# Runtime, models and font for the separate Snap Vanish build
+/snap-vanish/lib/*.task
+/snap-vanish/lib/*.tflite
+/snap-vanish/lib/*.wasm
+/snap-vanish/lib/vision_bundle.mjs
+/snap-vanish/lib/vision_wasm_*.js
+/snap-vanish/lib/dm.ttf

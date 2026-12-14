@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' file:; img-src 'self' file:; connect-src https://cdn.jsdelivr.net https://storage.googleapis.com https://raw.githubusercontent.com">
+<title>Set up Snap Vanish</title>
+<style>
+  * { box-sizing: border-box }
+  body { min-height: 100vh; margin: 0; color: #f7f7fc; background: radial-gradient(ellipse at top,#2b2347,#101118 72%); font: 16px/1.55 system-ui,sans-serif; display: grid; place-items: center }
+  main { width: min(550px,94vw); margin: 30px auto; padding: clamp(20px,5vw,38px); border-radius: 24px; border: 1px solid #393647; background: #17181f; box-shadow: 0 20px 60px #0004 }
+  header { display: flex; gap: 12px; align-items: center }
+  h1 { font-size: 26px; letter-spacing: -1px; margin: 0 }
+  h2 { font-size: 18px; margin: 26px 0 6px }
+  p { margin: 6px 0 16px; color: #c4c5d6 }
+  strong { color: white }
+  code { color: #cebfff; overflow-wrap: anywhere }
+  button { width: 100%; font: inherit; font-weight: 700; color: #112421; background: #77f2cf; border: none; padding: 13px; cursor: pointer; border-radius: 12px }
+  button:hover { background: #a2ffe6 }
+  button:disabled { opacity: .65; cursor: default }
+  progress { width: 100%; accent-color: #77f2cf; margin-top: 12px }
+  #status { font-size: 14px; color: #9cffe1; margin: 8px 0 0; overflow-wrap: anywhere }
+  #status.error { color: #ffb7af }
+  details { border-top: 1px solid #393647; padding-top: 16px; color: #c4c5d6; font-size: 14px }
+  summary { cursor: pointer; color: #cebfff }
+</style>
+<script src="scripts/snap-vanish-assets.js" defer></script>
+<script src="scripts/setup-browser.js" defer></script>
+</head>
+<body>
+<main>
+  <header><img src="snap-vanish/icon48.png" width="46" height="46" alt=""><h1>Set up Snap Vanish</h1></header>
+  <h2>1. Prepare the extension</h2>
+  <p>Choose the <strong>snap-vanish</strong> folder next to this page and allow Chrome to save files there. Setup downloads and verifies about 21 MB of models, runtime files and a font.</p>
+  <button id="choose" type="button">Choose snap-vanish folder</button>
+  <progress id="progress" value="0" max="7" hidden></progress>
+  <p id="status" role="status">Open this page in desktop Chrome after extracting the ZIP.</p>
+  <h2>2. Load it in Chrome</h2>
+  <p>When setup finishes, open <code>chrome://extensions</code>. Turn on <strong>Developer mode</strong>, click <strong>Load unpacked</strong> and select the same <strong>snap-vanish</strong> folder. Keep it in place.</p>
+  <details><summary>What does setup access?</summary>
+  <p>Setup checks the selected manifest and writes seven files to its <code>lib</code> folder. It checks SHA-256 hashes before saving. Downloads come from jsDelivr, Google and GitHub. This page uses neither your camera nor your microphone.</p>
+  <p>For an alternative setup, run <code>node scripts/fetch-models.mjs --snap-vanish</code> in the extracted repository.</p>
+  </details>
+</main>
+</body>
+</html>
